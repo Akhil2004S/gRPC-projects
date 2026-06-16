@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package proto;
+
+option go_package = "./proto";
+
+import "google/protobuf/timestamp.proto";
+
+service logStream {
+  rpc StreamLog(stream Log) returns (stream Log);
+}
+
+message Log {
+  string sender = 1;
+  google.protobuf.Timestamp timestamp = 2;
+  string data = 3;
+}
+
