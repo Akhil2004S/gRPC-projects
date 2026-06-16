@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "./proto";
+
+service Users {
+  rpc ValidateUser(ValidateUserRequest) returns (Validation);
+}
+
+message Empty{}
+
+message User {
+  int64 userId  = 1;
+  string userName = 2;
+  string userEmail = 3;
+}
+
+message ValidateUserRequest{
+  int64 userId = 1;
+}
+
+
+message Validation{
+  bool success = 1;
+}
